@@ -18,6 +18,16 @@ Whether you're studying for an exam, researching technical material, comparing r
 
 ---
 
+## Project Demo
+
+Watch the video for an overview of LocalMind's features:
+
+[![LocalMind Features Video](https://img.youtube.com/vi/ylCTF_fCUiU/maxresdefault.jpg)](https://youtu.be/ylCTF_fCUiU?si=L6tW99qijrm38qnC)
+
+**[Watch on YouTube](https://youtu.be/ylCTF_fCUiU?si=L6tW99qijrm38qnC)**
+
+---
+
 ## Features
 
 - 🔒 100% Local & Private AI Processing
