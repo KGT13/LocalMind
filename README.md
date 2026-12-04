@@ -6,11 +6,13 @@
 
 LocalMind enables users to build a personal knowledge base from their own documents and interact with them using locally hosted Large Language Models (LLMs). By combining Retrieval-Augmented Generation (RAG), semantic search, and offline AI processing, LocalMind delivers intelligent document insights while keeping all data securely on the user's computer.
 
+Whether you're studying for an exam, researching technical material, comparing reports, or exploring large collections of documents, LocalMind helps you find answers quickly while maintaining complete privacy.
+
 ---
 
 ## Overview
 
-Traditional AI assistants often require users to upload sensitive documents to cloud services. LocalMind was developed to provide a secure alternative by ensuring all document processing, vector storage, and AI inference remain on the user's local machine.
+Traditional AI assistants often require users to upload sensitive documents to cloud services. LocalMind was developed to provide a secure alternative by ensuring that document processing, vector storage, and AI inference remain on the user's local machine.
 
 Whether you're studying for an exam, researching technical material, comparing reports, or exploring large collections of documents, LocalMind helps you find answers quickly while maintaining complete privacy.
 
@@ -91,25 +93,50 @@ git clone https://github.com/KGT13/LocalMind.git
 cd LocalMind
 ```
 
-Install the Python dependencies:
+### Windows setup
 
-```bash
-pip install -r requirements.txt
-```
+Run the included setup script from the repository root:
 
-Run the project using the provided setup scripts:
-
-**Windows**
-
-```text
+```bat
 setup.bat
 ```
 
-**macOS / Linux**
+The setup script installs the required Windows prerequisites, creates the Python virtual environment, installs backend dependencies, pulls the required Ollama models, and installs the frontend dependencies.
+
+If new software is installed, close the terminal when prompted, open a fresh Command Prompt in the repository folder, and run `setup.bat` again.
+
+### macOS / Linux setup
+
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+## Build the Windows installer
+
+Before building the installer, use `setup.bat` once to create the Python virtual environment and install all dependencies.
+
+From the repository root, open Command Prompt and run:
+
+```bat
+cd C:\Users\karel\LocalMind\frontend
+npm install
+npm run build:electron
+```
+
+This command performs the complete build:
+
+1. Compiles the React/TypeScript frontend.
+2. Builds the packaged Python backend with PyInstaller.
+3. Packages the complete application with Electron Builder as an NSIS installer.
+
+The installer is written to the `release` folder:
 
 ```text
-setup.sh
+C:\Users\karel\LocalMind\release\
 ```
+
+For a reproducible build, `npm ci` can be used instead of `npm install` because the repository includes `frontend/package-lock.json`.
 
 ---
 
